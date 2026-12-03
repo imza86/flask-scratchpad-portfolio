@@ -1,45 +1,184 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
     <head>
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-
-        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css" integrity="sha512-dTfge/zgoMYpP7QbHy4gWMEGsbsdZeCXz7irItjcC3sPUFtf0kuFbDz/ixG7ArTxmDjLXDmezHubeNikyKGVyQ==" crossorigin="anonymous">
-
-        <title>My scratchboard page</title>
+        <title>Azmi | Cloud &amp; DevOps Scratchpad</title>
+        <style>
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+            body {
+                background-color: #080c17;
+                color: #e2e8f0;
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                line-height: 1.6;
+            }
+            .navbar-custom {
+                background-color: #080c17;
+                border-bottom: 1px solid #1e293b;
+                padding: 18px 40px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            .navbar-brand {
+                color: #6366f1;
+                font-weight: 800;
+                font-size: 22px;
+                text-decoration: none;
+            }
+            .nav-links {
+                list-style: none;
+                display: flex;
+                gap: 28px;
+            }
+            .nav-links a {
+                color: #cbd5e1;
+                text-decoration: none;
+                font-size: 15px;
+                transition: color 0.2s;
+            }
+            .nav-links a:hover {
+                color: #6366f1;
+            }
+            .hero-section {
+                padding: 80px 20px 60px;
+                text-align: center;
+                border-bottom: 1px solid #1e293b;
+                margin-bottom: 45px;
+            }
+            .hero-title {
+                font-size: 52px;
+                font-weight: 800;
+                color: #ffffff;
+                margin-bottom: 16px;
+            }
+            .hero-title span {
+                color: #6366f1;
+            }
+            .hero-subtitle {
+                font-size: 18px;
+                color: #cbd5e1;
+                max-width: 620px;
+                margin: 0 auto 12px;
+            }
+            .hero-tagline {
+                font-size: 15px;
+                color: #94a3b8;
+                margin-bottom: 32px;
+            }
+            .btn-group {
+                display: flex;
+                justify-content: center;
+                gap: 16px;
+                flex-wrap: wrap;
+            }
+            .btn-outline-pill {
+                display: inline-block;
+                border: 1px solid #475569;
+                color: #ffffff;
+                padding: 11px 26px;
+                border-radius: 8px;
+                text-decoration: none;
+                font-size: 15px;
+                transition: all 0.2s;
+            }
+            .btn-outline-pill:hover {
+                border-color: #6366f1;
+                background-color: rgba(99, 102, 241, 0.15);
+            }
+            .scratchpad-box {
+                max-width: 720px;
+                margin: 0 auto 80px;
+                padding: 0 20px;
+            }
+            .scratchpad-heading {
+                font-size: 22px;
+                font-weight: 700;
+                color: #ffffff;
+                margin-bottom: 20px;
+            }
+            .comment-card {
+                background-color: #0f172a;
+                border: 1px solid #1e293b;
+                border-radius: 8px;
+                padding: 14px 18px;
+                margin-bottom: 12px;
+                color: #f1f5f9;
+                font-size: 15px;
+            }
+            .comment-textarea {
+                width: 100%;
+                background-color: #0f172a;
+                border: 1px solid #334155;
+                border-radius: 8px;
+                color: #ffffff;
+                padding: 12px 14px;
+                font-family: inherit;
+                font-size: 15px;
+                resize: vertical;
+                margin-top: 10px;
+                margin-bottom: 14px;
+                display: block;
+            }
+            .comment-textarea:focus {
+                outline: none;
+                border-color: #6366f1;
+            }
+            .btn-post {
+                background-color: #6366f1;
+                border: none;
+                color: #ffffff;
+                padding: 10px 22px;
+                border-radius: 6px;
+                font-size: 15px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: background-color 0.2s;
+            }
+            .btn-post:hover {
+                background-color: #4f46e5;
+            }
+        </style>
     </head>
 
     <body>
-        <nav class="navbar navbar-inverse">
-          <div class="container">
-            <div class="navbar-header">
-              <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
-                <span class="sr-only">Toggle navigation</span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-              </button>
-              <a class="navbar-brand" href="#">My scratchpad</a>
-            </div>
-          </div>
+        <nav class="navbar-custom">
+            <a class="navbar-brand" href="#">AZ</a>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#scratchpad">Scratchpad</a></li>
+            </ul>
         </nav>
 
-        <div class="container">
+        <section id="about" class="hero-section">
+            <h1 class="hero-title">Hi, I'm <span>Azmi</span></h1>
+            <p class="hero-subtitle">Aspiring Cloud Engineer with a background in NOC Operations, Linux, and Infrastructure Support.</p>
+            <p class="hero-tagline">Building and maintaining reliable cloud infrastructure.</p>
+            <div class="btn-group">
+                <a href="https://www.linkedin.com/in/mi-fow-83739668/" target="_blank" rel="noopener noreferrer" class="btn-outline-pill">LinkedIn Profile</a>
+                <a href="#scratchpad" class="btn-outline-pill">Go to Scratchpad</a>
+            </div>
+        </section>
+
+        <div id="scratchpad" class="scratchpad-box">
+            <h3 class="scratchpad-heading">My Scratchpad</h3>
 
             {% for comment in comments %}
-                <div class="row">
-                    {{ comment }}
+                <div class="comment-card">
+                    {{ comment.content }}
                 </div>
             {% endfor %}
 
-            <div class="row">
-                <form action="." method="POST">
-                    <textarea class="form-control" name="contents" placeholder="Enter a comment"></textarea>
-                    <input type="submit" class="btn btn-success" value="Post comment">
-                </form>
-            </div>
-
+            <form action="." method="POST">
+                <textarea class="comment-textarea" rows="3" name="contents" placeholder="Enter a comment"></textarea>
+                <input type="submit" class="btn-post" value="Post comment">
+            </form>
         </div>
-
     </body>
 </html>
