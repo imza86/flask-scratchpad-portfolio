@@ -34,7 +34,8 @@
             .nav-links {
                 list-style: none;
                 display: flex;
-                gap: 28px;
+                align-items: center;
+                gap: 24px;
             }
             .nav-links a {
                 color: #cbd5e1;
@@ -44,6 +45,10 @@
             }
             .nav-links a:hover {
                 color: #6366f1;
+            }
+            .nav-user {
+                color: #94a3b8;
+                font-size: 14px;
             }
             .hero-section {
                 padding: 80px 20px 60px;
@@ -148,11 +153,14 @@
 
     <body>
         <nav class="navbar-custom">
-            <a class="navbar-brand" href="#">AZ</a>
+            <a class="navbar-brand" href="{{ url_for('index') }}">My scratchpad</a>
             <ul class="nav-links">
-                <li><a href="#">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#scratchpad">Scratchpad</a></li>
+                {% if current_user.is_authenticated %}
+                    <li class="nav-user">Signed in as {{ current_user.username }}</li>
+                    <li><a href="{{ url_for('logout') }}">Log out</a></li>
+                {% else %}
+                    <li><a href="{{ url_for('login') }}">Log in</a></li>
+                {% endif %}
             </ul>
         </nav>
 
@@ -175,10 +183,14 @@
                 </div>
             {% endfor %}
 
-            <form action="." method="POST">
-                <textarea class="comment-textarea" rows="3" name="contents" placeholder="Enter a comment"></textarea>
-                <input type="submit" class="btn-post" value="Post comment">
-            </form>
+            {% if current_user.is_authenticated %}
+                <div>
+                    <form action="{{ url_for('index') }}" method="POST">
+                        <textarea class="comment-textarea" rows="3" name="contents" placeholder="Enter a comment"></textarea>
+                        <input type="submit" class="btn-post" value="Post comment">
+                    </form>
+                </div>
+            {% endif %}
         </div>
     </body>
 </html>
