@@ -6,7 +6,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 app = Flask(__name__)
 app.config["DEBUG"] = True
 
-SQLALCHEMY_DATABASE_URI = "sqlite:////home/imza86/mysite/comments.db"
+SQLALCHEMY_DATABASE_URI = "sqlite:///comments.db"
 app.config["SQLALCHEMY_DATABASE_URI"] = SQLALCHEMY_DATABASE_URI
 app.config["SQLALCHEMY_POOL_RECYCLE"] = 299
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
@@ -84,3 +84,6 @@ def logout():
 @app.route("/portfolio/")
 def portfolio():
     return render_template("portfolio.html")
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000, debug=True)

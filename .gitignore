@@ -2,3 +2,6 @@
 __pycache__
 comments.db
 comments.db
+venv/
+instance/
+__pycache__/
