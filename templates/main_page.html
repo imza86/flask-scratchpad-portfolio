@@ -20,10 +20,16 @@
             .navbar-custom {
                 background-color: #080c17;
                 border-bottom: 1px solid #1e293b;
-                padding: 18px 40px;
+                padding: 16px 24px;
+            }
+            .navbar-inner {
+                max-width: 1080px;
+                margin: 0 auto;
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
+                flex-wrap: wrap;
+                gap: 12px;
             }
             .navbar-brand {
                 color: #6366f1;
@@ -35,7 +41,8 @@
                 list-style: none;
                 display: flex;
                 align-items: center;
-                gap: 24px;
+                flex-wrap: wrap;
+                gap: 20px;
             }
             .nav-links a {
                 color: #cbd5e1;
@@ -43,23 +50,32 @@
                 font-size: 15px;
                 transition: color 0.2s;
             }
-            .nav-links a:hover {
+            .nav-links a:hover,
+            .nav-links a.active {
                 color: #6366f1;
             }
-            .nav-user {
-                color: #94a3b8;
-                font-size: 14px;
-            }
             .hero-section {
-                padding: 80px 20px 60px;
-                text-align: center;
                 border-bottom: 1px solid #1e293b;
-                margin-bottom: 45px;
+                padding: 64px 24px;
+                margin-bottom: 48px;
+            }
+            .hero-inner {
+                max-width: 1080px;
+                margin: 0 auto;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 48px;
+                flex-wrap: wrap;
+            }
+            .hero-text {
+                flex: 1 1 460px;
             }
             .hero-title {
-                font-size: 52px;
+                font-size: 50px;
                 font-weight: 800;
                 color: #ffffff;
+                line-height: 1.15;
                 margin-bottom: 16px;
             }
             .hero-title span {
@@ -68,38 +84,67 @@
             .hero-subtitle {
                 font-size: 18px;
                 color: #cbd5e1;
-                max-width: 620px;
-                margin: 0 auto 12px;
-            }
-            .hero-tagline {
-                font-size: 15px;
-                color: #94a3b8;
-                margin-bottom: 32px;
+                margin-bottom: 28px;
+                max-width: 520px;
             }
             .btn-group {
                 display: flex;
-                justify-content: center;
-                gap: 16px;
+                gap: 14px;
                 flex-wrap: wrap;
+                margin-bottom: 20px;
             }
-            .btn-outline-pill {
+            .btn-primary-pill {
                 display: inline-block;
-                border: 1px solid #475569;
+                background-color: #6366f1;
+                border: 1px solid #6366f1;
                 color: #ffffff;
-                padding: 11px 26px;
+                padding: 11px 24px;
                 border-radius: 8px;
                 text-decoration: none;
                 font-size: 15px;
+                font-weight: 600;
+                transition: all 0.2s;
+            }
+            .btn-primary-pill:hover {
+                background-color: #4f46e5;
+                border-color: #4f46e5;
+            }
+            .btn-outline-pill {
+                display: inline-block;
+                background-color: transparent;
+                border: 1px solid #475569;
+                color: #ffffff;
+                padding: 11px 24px;
+                border-radius: 8px;
+                text-decoration: none;
+                font-size: 15px;
+                font-weight: 600;
                 transition: all 0.2s;
             }
             .btn-outline-pill:hover {
                 border-color: #6366f1;
                 background-color: rgba(99, 102, 241, 0.15);
             }
+            .hero-scratchpad-note {
+                font-size: 14px;
+                color: #94a3b8;
+            }
+            .hero-image-card {
+                flex: 1 1 380px;
+                max-width: 460px;
+            }
+            .hero-image-card img {
+                width: 100%;
+                height: auto;
+                display: block;
+                border-radius: 14px;
+                border: 1px solid #334155;
+                box-shadow: 0 12px 32px rgba(99, 102, 241, 0.18);
+            }
             .scratchpad-box {
                 max-width: 720px;
                 margin: 0 auto 80px;
-                padding: 0 20px;
+                padding: 0 24px;
             }
             .scratchpad-heading {
                 font-size: 22px;
@@ -148,29 +193,54 @@
             .btn-post:hover {
                 background-color: #4f46e5;
             }
+            .login-prompt {
+                margin-top: 16px;
+                color: #94a3b8;
+                font-size: 15px;
+            }
+            .login-prompt a {
+                color: #6366f1;
+                text-decoration: none;
+                font-weight: 600;
+            }
+            .login-prompt a:hover {
+                text-decoration: underline;
+            }
         </style>
     </head>
 
     <body>
         <nav class="navbar-custom">
-            <a class="navbar-brand" href="{{ url_for('index') }}">My scratchpad</a>
-            <ul class="nav-links">
-                {% if current_user.is_authenticated %}
-                    <li class="nav-user">Signed in as {{ current_user.username }}</li>
-                    <li><a href="{{ url_for('logout') }}">Log out</a></li>
-                {% else %}
-                    <li><a href="{{ url_for('login') }}">Log in</a></li>
-                {% endif %}
-            </ul>
+            <div class="navbar-inner">
+                <a class="navbar-brand" href="{{ url_for('index') }}">Welcome to my Site</a>
+                <ul class="nav-links">
+                    <li><a href="{{ url_for('index') }}" class="active">Home</a></li>
+                    <li><a href="{{ url_for('portfolio') }}">Portfolio</a></li>
+                    {% if current_user.is_authenticated %}
+                        <li style="color: #94a3b8; font-size: 15px;">Signed in as {{ current_user.username }}</li>
+                        <li><a href="{{ url_for('logout') }}">Log out</a></li>
+                    {% else %}
+                        <li><a href="{{ url_for('login') }}">Log in</a></li>
+                    {% endif %}
+                </ul>
+            </div>
         </nav>
 
-        <section id="about" class="hero-section">
-            <h1 class="hero-title">Hi, I'm <span>Azmi</span></h1>
-            <p class="hero-subtitle">Aspiring Cloud Engineer with a background in NOC Operations, Linux, and Infrastructure Support.</p>
-            <p class="hero-tagline">Building and maintaining reliable cloud infrastructure.</p>
-            <div class="btn-group">
-                <a href="https://www.linkedin.com/in/mi-fow-83739668/" target="_blank" rel="noopener noreferrer" class="btn-outline-pill">LinkedIn Profile</a>
-                <a href="#scratchpad" class="btn-outline-pill">Go to Scratchpad</a>
+        <section class="hero-section">
+            <div class="hero-inner">
+                <div class="hero-text">
+                    <h1 class="hero-title">Hi, I'm <span>Azmi</span></h1>
+                    <p class="hero-subtitle">A former Operations Engineer aspiring to transition into Cloud Infrastructure &amp; DevOps.</p>
+                    <div class="btn-group">
+                        <a href="{{ url_for('portfolio') }}" class="btn-primary-pill">View Portfolio &rarr;</a>
+                        <a href="https://www.linkedin.com/in/mi-fow-83739668/" target="_blank" rel="noopener noreferrer" class="btn-outline-pill">LinkedIn &nearr;</a>
+                    </div>
+                    <p class="hero-scratchpad-note">Don't forget to leave a comment on my Scratchpad below!</p>
+                </div>
+
+                <div class="hero-image-card">
+                    <img src="{{ url_for('static', filename='DC-Engineer.png') }}" alt="Data Center Engineers inspecting server hardware">
+                </div>
             </div>
         </section>
 
@@ -184,12 +254,12 @@
             {% endfor %}
 
             {% if current_user.is_authenticated %}
-                <div>
-                    <form action="{{ url_for('index') }}" method="POST">
-                        <textarea class="comment-textarea" rows="3" name="contents" placeholder="Enter a comment"></textarea>
-                        <input type="submit" class="btn-post" value="Post comment">
-                    </form>
-                </div>
+                <form action="." method="POST">
+                    <textarea class="comment-textarea" rows="3" name="contents" placeholder="Enter a comment"></textarea>
+                    <input type="submit" class="btn-post" value="Post comment">
+                </form>
+            {% else %}
+                <p class="login-prompt"><a href="{{ url_for('login') }}">Log in</a> to leave a comment on the scratchpad.</p>
             {% endif %}
         </div>
     </body>

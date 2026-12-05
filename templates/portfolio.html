@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Azmi | Portfolio</title>
+        <style>
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+            body {
+                background-color: #080c17;
+                color: #e2e8f0;
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                line-height: 1.6;
+            }
+            .navbar-custom {
+                background-color: #080c17;
+                border-bottom: 1px solid #1e293b;
+                padding: 16px 24px;
+            }
+            .navbar-inner {
+                max-width: 1080px;
+                margin: 0 auto;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+            .navbar-brand {
+                color: #6366f1;
+                font-weight: 800;
+                font-size: 22px;
+                text-decoration: none;
+            }
+            .nav-links {
+                list-style: none;
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+            .nav-links a {
+                color: #cbd5e1;
+                text-decoration: none;
+                font-size: 15px;
+                transition: color 0.2s;
+            }
+            .nav-links a:hover,
+            .nav-links a.active {
+                color: #6366f1;
+            }
+            .container {
+                max-width: 1080px;
+                margin: 0 auto;
+                padding: 60px 24px 80px;
+            }
+            .page-title {
+                font-size: 42px;
+                font-weight: 800;
+                color: #ffffff;
+                margin-bottom: 10px;
+            }
+            .page-title span {
+                color: #6366f1;
+            }
+            .page-subtitle {
+                font-size: 17px;
+                color: #94a3b8;
+                margin-bottom: 40px;
+                max-width: 680px;
+            }
+            .grid-two {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 24px;
+                margin-bottom: 40px;
+            }
+            .card {
+                background-color: #0f172a;
+                border: 1px solid #1e293b;
+                border-radius: 12px;
+                padding: 26px;
+            }
+            .card h2 {
+                font-size: 20px;
+                font-weight: 700;
+                color: #ffffff;
+                margin-bottom: 14px;
+            }
+            .card p {
+                color: #cbd5e1;
+                font-size: 15px;
+                margin-bottom: 12px;
+            }
+            .tag-list {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                list-style: none;
+            }
+            .tag {
+                background-color: rgba(99, 102, 241, 0.15);
+                border: 1px solid rgba(99, 102, 241, 0.4);
+                color: #c7d2fe;
+                padding: 6px 14px;
+                border-radius: 999px;
+                font-size: 14px;
+                font-weight: 500;
+            }
+            .cert-list {
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+            .cert-list li {
+                color: #cbd5e1;
+                font-size: 15px;
+                padding-left: 16px;
+                border-left: 3px solid #6366f1;
+            }
+            .btn-back {
+                display: inline-block;
+                border: 1px solid #475569;
+                color: #ffffff;
+                padding: 10px 22px;
+                border-radius: 8px;
+                text-decoration: none;
+                font-size: 15px;
+                font-weight: 600;
+                transition: all 0.2s;
+            }
+            .btn-back:hover {
+                border-color: #6366f1;
+                background-color: rgba(99, 102, 241, 0.15);
+            }
+        </style>
+    </head>
+
+    <body>
+        <nav class="navbar-custom">
+            <div class="navbar-inner">
+                <a class="navbar-brand" href="{{ url_for('portfolio') }}">Portfolio</a>
+                <ul class="nav-links">
+                    <li><a href="{{ url_for('index') }}">Home</a></li>
+                    <li><a href="{{ url_for('portfolio') }}" class="active">Portfolio</a></li>
+                    {% if current_user.is_authenticated %}
+                        <li style="color: #94a3b8; font-size: 15px;">Signed in as {{ current_user.username }}</li>
+                        <li><a href="{{ url_for('logout') }}">Log out</a></li>
+                    {% else %}
+                        <li><a href="{{ url_for('login') }}">Log in</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </nav>
+
+        <main class="container">
+            <h1 class="page-title">Skills &amp; <span>Certifications</span></h1>
+            <p class="page-subtitle">A summary of my technical background, cloud training, and hands-on infrastructure projects.</p>
+
+            <div class="grid-two">
+                <div class="card">
+                    <h2>Technical Skills</h2>
+                    <ul class="tag-list">
+                        <li class="tag">Linux Administration</li>
+                        <li class="tag">NOC &amp; Infrastructure Operations</li>
+                        <li class="tag">Python &amp; Flask</li>
+                        <li class="tag">SQLite &amp; SQLAlchemy</li>
+                        <li class="tag">Git &amp; Version Control</li>
+                        <li class="tag">Cloud Architecture Fundamentals</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h2>Certifications &amp; Training</h2>
+                    <ul class="cert-list">
+                        <li><strong>SCTP Cloud &amp; DevOps Programme</strong> (In Progress)</li>
+                        <li><strong>Operations &amp; Data Center Infrastructure Support</strong></li>
+                        <li><strong>Python Web Application &amp; Database Deployment</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom: 32px;">
+                <h2>Portfolio of Works — Flask Scratchpad &amp; Auth Web App</h2>
+                <p>Built and deployed a full-stack Python Flask web application on PythonAnywhere featuring user authentication (`Flask-Login` with hashed passwords), backend route protection, and persistent SQLite database storage managed with Git version control.</p>
+            </div>
+
+            <a href="{{ url_for('index') }}" class="btn-back">&larr; Back to Home &amp; Scratchpad</a>
+        </main>
+    </body>
+</html>

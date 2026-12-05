@@ -1,6 +1,6 @@
 from flask import Flask, redirect, render_template, request, url_for
 from flask_sqlalchemy import SQLAlchemy
-from flask_login import login_required, login_user, LoginManager, logout_user, UserMixin
+from flask_login import current_user, login_required, login_user, LoginManager, logout_user, UserMixin
 from werkzeug.security import check_password_hash, generate_password_hash
 
 app = Flask(__name__)
@@ -17,11 +17,13 @@ login_manager = LoginManager()
 login_manager.init_app(app)
 
 
-class User(UserMixin):
+class User(UserMixin, db.Model):
 
-    def __init__(self, username, password_hash):
-        self.username = username
-        self.password_hash = password_hash
+    __tablename__ = "users"
+
+    id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(128))
+    password_hash = db.Column(db.String(256))
 
     def check_password(self, password):
         return check_password_hash(self.password_hash, password)
@@ -30,16 +32,9 @@ class User(UserMixin):
         return self.username
 
 
-all_users = {
-    "admin": User("admin", generate_password_hash("secret")),
-    "bob": User("bob", generate_password_hash("less-secret")),
-    "caroline": User("caroline", generate_password_hash("completely-secret")),
-}
-
-
 @login_manager.user_loader
 def load_user(user_id):
-    return all_users.get(user_id)
+    return User.query.filter_by(username=user_id).first()
 
 
 class Comment(db.Model):
@@ -55,6 +50,9 @@ def index():
     if request.method == "GET":
         return render_template("main_page.html", comments=Comment.query.all())
 
+    if not current_user.is_authenticated:
+        return redirect(url_for('login'))
+
     comment = Comment(content=request.form["contents"])
     db.session.add(comment)
     db.session.commit()
@@ -67,11 +65,9 @@ def login():
         return render_template("login_page.html", error=False)
 
     username = request.form["username"]
-    if username not in all_users:
-        return render_template("login_page.html", error=True)
-    user = all_users[username]
+    user = User.query.filter_by(username=username).first()
 
-    if not user.check_password(request.form["password"]):
+    if user is None or not user.check_password(request.form["password"]):
         return render_template("login_page.html", error=True)
 
     login_user(user)
@@ -83,3 +79,8 @@ def login():
 def logout():
     logout_user()
     return redirect(url_for('index'))
+
+
+@app.route("/portfolio/")
+def portfolio():
+    return render_template("portfolio.html")
